@@ -60,6 +60,8 @@ dist/
 .env.development.local
 .env.test.local
 .env.production.local
+.env.preprod
+.env.production
 
 # Serverless Webpack directories
 .serverless/
@@ -81,3 +83,5 @@ dist/
 *.njsproj
 *.sln
 *.sw?
+
+/src/generated/prisma
