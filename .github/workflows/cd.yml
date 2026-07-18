@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: CD Pipeline
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   frontend:
-    name: Frontend CI
+    name: Frontend CD
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -33,17 +33,11 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Linter
-        run: pnpm run lint
-
-      - name: Run Tests
-        run: pnpm run test
-
       - name: Build Frontend
         run: pnpm run build
 
   backend:
-    name: Backend CI
+    name: Backend CD
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -67,9 +61,6 @@ jobs:
 
       - name: Install Dependencies
         run: pnpm install
-
-      - name: Run Tests
-        run: pnpm run test
 
       - name: Build Backend
         run: pnpm run build
