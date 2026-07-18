@@ -48,7 +48,18 @@ cd frontend && pnpm install
 cd ../backend && pnpm install
 ```
 
-### 2. Running Locally
+### 2. Database Setup
+
+The backend utilizes Prisma ORM configured for multiple environments (Local, Preprod, Production) with MySQL.
+
+To quickly sync your local database, ensure MySQL is running locally and run our cross-platform setup script:
+```bash
+cd backend
+pnpm run setup
+```
+*Note: Make sure to review the credentials in `backend/.env.local` if you encounter any connection issues.*
+
+### 3. Running Locally
 
 You will need two terminal tabs to run both services simultaneously.
 
