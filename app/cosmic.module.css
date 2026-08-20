@@ -266,6 +266,7 @@
   /* Cool starlight rather than flat grey, so the chrome sits in the same light
      as the portal instead of looking pasted on. */
   filter: drop-shadow(0 0 18px rgba(127, 216, 255, 0.3));
+  transition: opacity 220ms var(--ease), filter 220ms var(--ease);
 }
 
 /* Held a little below full strength so it stays a byline rather than becoming a
@@ -297,7 +298,9 @@
  * all, so there is nothing that can fade it back out under the cursor.
  */
 .crestLink:hover .brandCrest,
-.crestLink:focus-visible .brandCrest {
+.crestLink:focus-visible .brandCrest,
+.crestLink:hover .brandMark,
+.crestLink:focus-visible .brandMark {
   opacity: 1;
   filter: drop-shadow(0 0 10px rgba(127, 216, 255, 0.55))
     drop-shadow(0 0 22px rgba(127, 216, 255, 0.3));

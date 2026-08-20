@@ -35,16 +35,17 @@ function Masthead() {
             image may fill the viewport and ships the 1254px original — 800KB
             for a mark that is never wider than ~84 CSS px. With it, the
             srcset picks a variant a couple of orders of magnitude smaller. */}
-        <Image
-          className={s.brandMark}
-          src={CONFIG.logos.gateways}
-          alt=""
-          width={1254}
-          height={1254}
-          sizes="120px"
-          priority
-          aria-hidden="true"
-        />
+        <a href="/" className={s.crestLink}>
+          <Image
+            className={s.brandMark}
+            src={CONFIG.logos.gateways}
+            alt="Gateways"
+            width={1254}
+            height={1254}
+            sizes="120px"
+            priority
+          />
+        </a>
         <span className={s.eyebrow}>{CONFIG.eyebrowLeft}</span>
       </span>
 
