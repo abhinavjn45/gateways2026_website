@@ -596,7 +596,7 @@
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1;
-  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  font-size: clamp(4rem, 12vw, 6.5rem);
   background: linear-gradient(180deg, var(--ivory) 22%, rgba(242, 237, 227, 0.62) 100%);
   -webkit-background-clip: text;
   background-clip: text;
