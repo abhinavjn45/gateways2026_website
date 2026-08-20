@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Global reset + design tokens.
+
+   Only what genuinely has to be global lives here: the custom properties, the
+   document-level rules, and the two things a CSS Module cannot scope (`html`,
+   `body`). Everything else is in `cosmic.module.css`, where the class names are
+   hashed and cannot collide with anything.
+   ========================================================================== */
+
+:root {
+  --void: #050711;
+  --ink: #0a0e1e;
+  --ivory: #f2ede3;
+  --ivory-dim: #9aa0b4;
+  --amber: #f0a93b;
+  --cyan: #7fd8ff;
+
+  --shell-max: 60rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Wired to next/font in `layout.tsx`, which self-hosts the woff2 at build
+     time — no runtime request to Google's CDN and no render-blocking external
+     stylesheet, which is the main thing this gains over the static version. */
+  --mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: var(--font-instrument-serif), "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* `[hidden]` is only `display: none` in the user-agent stylesheet, and any
+   class-level `display` outranks it. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* `clip`, not `hidden`: it clips without creating a scroll container, so it
+     cannot swallow the page's own vertical scrolling. Belt-and-braces against
+     the rotated-bounding-box problem described on `.portal` in the module. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--void);
+  color: var(--ivory);
+  font-family: var(--mono);
+  overflow-x: hidden;
+  /* Two off-centre pools of colour, so the black is never flat black. */
+  background-image:
+    radial-gradient(58rem 40rem at 18% 8%, rgba(127, 216, 255, 0.1), transparent 62%),
+    radial-gradient(46rem 34rem at 84% 92%, rgba(240, 169, 59, 0.09), transparent 60%);
+  background-attachment: fixed;
+}
+
+/*
+ * The native pointer is hidden ONLY once the star is actually being drawn —
+ * `star-cursor.tsx` sets this attribute in an effect, and only on fine
+ * pointers. Global because it has to reach `html`, which a CSS Module cannot
+ * scope, and because it must apply to every element rather than just the root.
+ */
+html[data-star-cursor],
+html[data-star-cursor] * {
+  cursor: none;
+}
+
+/* Everything that moves on this page is decorative, so under reduced motion it
+   can all stop. The staggered entrance is removed rather than shortened:
+   content arriving at all is the requirement, arriving gracefully is not.
+   Global because it has to reach the module's hashed classes too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
